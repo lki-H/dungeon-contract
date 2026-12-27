@@ -1,6 +1,6 @@
 # 项目前身与共享维护
 
-Dungeon Contract从[game-realtime-gm](https://github.com/lki-H/game-realtime-gm)的 `401247d03832cb10775f166f2deeb71310acc150` 源码快照派生。旧仓库保留模块化V2／GM基础、历史实际回退和独立RPC／消息实验；本仓库承担Unity权威战斗、玩法和完整试玩交付。简历只计算一个演进项目，主入口为本仓库。
+Dungeon Contract从[game-realtime-gm](https://github.com/lki-H/game-realtime-gm)的 `401247d03832cb10775f166f2deeb71310acc150` 源码快照派生。旧仓库保留模块化V2／GM基础、历史实际回退和独立RPC／消息实验；本仓库承担Unity权威战斗、玩法和完整试玩交付。
 
 ## 共享修复对应
 

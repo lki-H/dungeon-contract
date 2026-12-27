@@ -4,13 +4,13 @@
 
 Go负责身份、组队匹配、版本准入和持久化；Unity权威服务负责高频移动、碰撞与战斗；玩家端负责输入、预测和表现。当前面向Windows本机及受限LAN／Radmin试玩，Go内部采用模块化单业务进程。
 
-[2分29秒Web演示与截图](docs/portfolio/demo-walkthrough.md) · [架构与三条时序](docs/portfolio/architecture-overview.md) · [后端快速启动](docs/portfolio/backend-quickstart.md) · [完整游戏构建](docs/portfolio/full-demo.md) · [当前验证范围](docs/portfolio/current-status.md) · [公开交付](docs/portfolio/publication.md)
+[项目演示与截图](docs/portfolio/demo-walkthrough.md) · [架构与三条时序](docs/portfolio/architecture-overview.md) · [后端快速启动](docs/portfolio/backend-quickstart.md)
 
 | 游侠 | 工匠 |
 | --- | --- |
 | ![游侠战斗与HUD](docs/portfolio/media/gameplay-ranger.png) | ![工匠战斗与HUD](docs/portfolio/media/gameplay-runesmith.png) |
 
-两张游戏画面来自2026-11-09当前源码／二进制绑定的UI探针场景，展示战斗与HUD，不是联机通关录像。Web操作画面及现场演示安排见[演示说明](docs/portfolio/demo-walkthrough.md)。
+两张游戏画面来自2026-11-09当前源码／二进制绑定的UI探针场景，展示战斗与HUD，不是联机通关录像。Web 控制与管理界面见[演示说明](docs/portfolio/demo-walkthrough.md)。
 
 ## 服务端设计看点
 
@@ -20,7 +20,7 @@ Go负责身份、组队匹配、版本准入和持久化；Unity权威服务负�
 - **可恢复的通知与缓存**：Outbox随业务事务落库，客户端查询补齐遗漏通知；Redis投影从MySQL重建。
 - **可审查的交付**：版本Schema、源码／配置指纹、完整构建回执、隔离存储测试和公开源码允许清单各自记录来源。
 
-实现见[可靠事实与结算](docs/portfolio/reliability-and-settlement.md)，讲解入口见[面试提纲](docs/portfolio/interview-notes.md)。
+实现见[可靠事实与结算](docs/portfolio/reliability-and-settlement.md)和[协议与持久化设计](docs/portfolio/protocol-and-data.md)。
 
 ## 技术栈与职责
 
@@ -70,11 +70,9 @@ LAN路径只用于明确允许的私有／Radmin地址，不自动安装VPN、�
 
 ## 验证与边界
 
-[11月9日复核](docs/portfolio/review-20261109.md)完成73组原生、23组兼容、普通构建、双角色UI和LAN包离线审计；[11月10日续作](docs/portfolio/review-20261110.md)完成当前v8隔离存储加race：6个顶层测试及9个Worker子例，零失败／跳过。后端单元／vet／模块校验、两套前端构建与80项源工具测试通过。各自范围及后继浏览器／发布状态见[当前状态](docs/portfolio/current-status.md)。
+[验证概览](docs/portfolio/current-status.md)汇总 Unity 构建、后端隔离存储与竞态检查、浏览器验证和试玩反馈，结果各自绑定原版本与构建。[GitHub Actions](https://github.com/lki-H/dungeon-contract/actions/workflows/verify.yml)列出各提交的自动检查结果。
 
-[Web验证](docs/portfolio/browser-validation.md)已在独立临时环境中补齐真实登录、权限、观察页、房间操作和重连检查，另以Chromium执行7项Control夹具断言。Git发布行尾的回归覆盖索引、ZIP和双克隆；后继工具计数与远程CI以实际提交运行结果为准。
-
-用户报告最新已有玩家包完成联机、整局和返厅续局，未发现重大问题；没有补填人数、设备、网络和包哈希。最多4人是设计能力，不据此声称四人跨机稳定验证。已取消的性能和完整流程复验保持取消，不写为PASS。当前不承诺商业并发、公网安全、自动扩容、跨进程战斗恢复或最终平衡；[威胁模型](docs/portfolio/game-realtime-gm-demo-threat-model.md)说明具体边界。
+项目支持最多 4 人组队。现有验证不覆盖四台电脑的稳定性、正式联机性能、公网部署或最终平衡。部署信任边界见[威胁模型](docs/portfolio/game-realtime-gm-demo-threat-model.md)。
 
 ## 代码导航
 
@@ -86,6 +84,6 @@ LAN路径只用于明确允许的私有／Radmin地址，不自动安装VPN、�
 
 本仓库由既有工程导出独立源码快照，保留真实来源，不伪造逐日Git历史。发布目录按允许清单生成，不提交凭据、数据库、Unity缓存、VHDX、私密测试记录或玩家二进制。
 
-前身[game-realtime-gm](https://github.com/lki-H/game-realtime-gm)保留V2／GM业务基础、实际旧版回退及独立RPC／消息报表实验；本仓库从其401247d基线派生并承担可玩战斗后继开发。两库的运行环境、数据与验证各自独立，共享缺陷按[维护对应表](docs/portfolio/repository-lineage.md)逐项核对，不重复计算项目成果。
+前身[game-realtime-gm](https://github.com/lki-H/game-realtime-gm)保留V2／GM业务基础、实际旧版回退及独立RPC／消息报表实验；本仓库从其401247d基线派生并承担可玩战斗后继开发。两库的运行环境、数据与验证各自独立，共享缺陷按[维护对应表](docs/portfolio/repository-lineage.md)逐项核对。
 
 本地大厅有一张可选AI装饰背景，分发权尚未确立；公开源码排除该图及提供方记录，使用客户端已有替代背景。代码采用[MIT](LICENSE)，不改变Unity、字体、音频、素材或依赖的各自条款；分发前阅读[许可说明](LICENSE-NOTICE.md)和[第三方声明](THIRD_PARTY_NOTICES.md)。

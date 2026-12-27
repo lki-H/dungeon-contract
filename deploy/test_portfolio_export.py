@@ -50,6 +50,27 @@ class PublicExportTests(unittest.TestCase):
         self.assertFalse(result["published"])
         self.assertFalse((target / ".git").exists())
 
+    def test_real_policy_excludes_unreviewed_portfolio_files(self):
+        policy = EXPORT.read(EXPORT.ROOT / EXPORT.POLICY)
+        for include in policy['include']:
+            path = self.root / include
+            if include.endswith('/'):
+                path.mkdir(parents=True, exist_ok=True)
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+        portfolio = self.root / EXPORT.POLICY.parent
+        (portfolio / 'local-draft.md').touch()
+        (portfolio / 'media').mkdir(exist_ok=True)
+        (portfolio / 'media/local-capture.png').touch()
+
+        selected = set(EXPORT.selected_files(self.root, policy))
+        self.assertIn(portfolio / 'demo-walkthrough.md', selected)
+        self.assertIn(portfolio / 'media/web-control.png', selected)
+        self.assertIn(self.root / EXPORT.POLICY, selected)
+        self.assertNotIn(portfolio / 'local-draft.md', selected)
+        self.assertNotIn(portfolio / 'media/local-capture.png', selected)
+
     def test_existing_destination_and_source_overlap_are_rejected(self):
         self.policy([])
         with self.assertRaises(ValueError):
