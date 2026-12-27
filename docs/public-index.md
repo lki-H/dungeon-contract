@@ -7,7 +7,6 @@ This index belongs to the public Dungeon Contract source repository. It points t
 - [Project README](../README.md)
 - [Current implementation and verification scope](portfolio/current-status.md)
 - [Recorded demo and screenshots](portfolio/demo-walkthrough.md)
-- [Interview and source walkthrough](portfolio/interview-notes.md)
 - [Player guide](game-demo/v8-player-guide.md)
 - [LAN/Radmin guide](game-demo/radmin-human-multiplayer-guide.md)
 
@@ -29,16 +28,11 @@ This index belongs to the public Dungeon Contract source repository. It points t
 
 - [GitHub publication and final review](portfolio/publication.md)
 - [Repository lineage and shared maintenance](portfolio/repository-lineage.md)
-- [2026-11-10 real storage and race checks](portfolio/review-20261110.md)
-- [2026-11-10 browser verification](portfolio/browser-validation.md)
-- [2026-11-09 follow-up review and verification](portfolio/review-20261109.md)
-- [2026-11-07 original review and fixes](portfolio/review-20261107.md)
 - [Current Demo threat model](portfolio/game-realtime-gm-demo-threat-model.md)
 
 - [Security policy](../SECURITY.md)
 - [Third-party notices](../THIRD_PARTY_NOTICES.md)
 - [Code-license status](../LICENSE-NOTICE.md)
-- [Public source export procedure](portfolio/public-source.md)
 - [Public export manifest](portfolio/public-export-manifest.json)
 
 ## Evidence boundaries

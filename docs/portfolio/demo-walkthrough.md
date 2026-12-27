@@ -1,6 +1,6 @@
-# 项目演示与现场讲解
+# 项目演示
 
-面向Go后端／游戏服务端岗位：先说明玩家能完成什么，再从入局、可靠事实和结算三个切点解释后端价值。源码启动见[后端快速开始](backend-quickstart.md)与[完整Demo](full-demo.md)。
+本页展示游戏界面与 Web 控制流程。源码启动见[后端快速开始](backend-quickstart.md)与[完整Demo](full-demo.md)。
 
 ## 画面索引
 
@@ -17,28 +17,10 @@
 
 [观看／下载2分29秒录屏](media/backend-control-demo.webm)。录屏来自本轮真实浏览器与独立临时Go／MySQL／Redis环境，展示登录、任务选择、房间准备／退出及状态查询，无解说，保留操作等待。它不是Unity战斗、整局通关或多人联机录像。没有将静态截图拼接成假战斗过程；测试身份在临时环境清理后失效。具体检查见[Web验证](browser-validation.md)。
 
-## 约2—3分钟现场演示脚本
+## 操作与源码入口
 
-以下是现场操作安排，不是已完成整局录像的说明。完整地下城通常超出这个时间，战斗可展示已启动的当前局；结果使用真实完成后的记录，不伪造胜利或描述为2分钟通关。
+1. 按[启动指南](backend-quickstart.md)启动服务，使用本机测试账号登录控制页。
+2. 在作战预览选择任务，进入小队页创建房间、准备或退出，并在作战页查询状态。
+3. 要体验 Unity 战斗，先按[完整游戏构建](full-demo.md)准备同版本客户端，再依照[玩家指南](../game-demo/v8-player-guide.md)开始练习或正式作战。
 
-| 时间 | 操作与讲解 | 后端切点 |
-| --- | --- | --- |
-| 0:00—0:25 | 大厅或控制页登录，选方案与合同，说明客户端／权威／Go分工 | JWT／会话、服务保存的玩家状态 |
-| 0:25—0:55 | 展示准备、匹配提案与接受，再进入已加载战斗 | 队伍版本、活动锁、指纹与票据 |
-| 0:55—1:30 | 移动、攻击和一个技能；有第二位操作者时展示队友／救援 | 客户端发意图，Unity裁决，Go接业务事实 |
-| 1:30—2:05 | 展示重发回执路径，查询真实已完成局的结果 | 身份+指纹、received／applied、奖励唯一性 |
-| 2:05—2:35 | 终态后返厅，或明确演示确认退出，再刷新活动 | 先停旧连接、查询恢复，返厅需要服务确认 |
-| 2:35—3:00 | 展示测试入口、检查摘要及启动说明 | 真实MySQL／race、模型／真人边界 |
-
-单人现场不要口述为多人实测。没有通关录像时可配合真实截图与源码讲解。用户曾报告最新包联机、整局和返厅完成，但人数、设备、网络及包哈希未补填，不扩大范围。
-
-## 演示前准备
-
-1. 提前检查服务，同版本完整包使用独立演示账号。
-2. 一次只启动所需客户端，保留现有内存保护；不临时重跑所有构建／性能测试。
-3. 打开[架构与时序](architecture-overview.md)、[可靠性说明](reliability-and-settlement.md)及[当前状态](current-status.md)。
-4. 录屏只捕获目标窗口，避免桌面通知、私密目录和授权信息。
-
-## 源码讲解顺序
-
-先看[matchmaking](../../backend/internal/pve/matchmaking/service.go)的提案确认／Run创建，再看[Frame](../../backend/internal/pve/gameplay/frame.go)的来源校验、乱序缓存和回执，最后看[settlement](../../backend/internal/pve/settlement/service.go)的参与者事务与防重奖励。追问见[面试提纲](interview-notes.md)。
+服务端流程见[匹配与入局](../../backend/internal/pve/matchmaking/service.go)、[权威事实与回执](../../backend/internal/pve/gameplay/frame.go)和[奖励结算](../../backend/internal/pve/settlement/service.go)。

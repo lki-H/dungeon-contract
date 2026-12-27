@@ -13,9 +13,9 @@ Unspecified files retain their bytes (`* -text`); SQL, configuration/contracts a
 
 ## Included and excluded
 
-Included: Go code/tests/migrations, Unity source/project/approved resources, needed current and inherited config/contracts, curated docs, supported frontend source and current CI/launch tools.
+Included: Go code/tests/migrations, Unity source/project/approved resources, needed current and inherited config/contracts, supported frontend source and current CI/launch tools. The public policy lists each approved portfolio document and media file by exact path.
 
-Excluded: real credentials/accounts, database data/backups, cached dependencies, Unity Library, executable packages, VHDX, local logs, internal handoffs, obsolete status snapshots, deleted archive references and independent historical experiments outside the supported Demo scope.
+Excluded: private notes, local-only walkthroughs, real credentials/accounts, database data/backups, cached dependencies, Unity Library, executable packages, VHDX, local logs, internal handoffs, obsolete status snapshots, deleted archive references and independent historical experiments outside the supported Demo scope.
 
 The optional AI lobby image, its meta and provider-specific records are excluded from public export because redistribution rights were not established. The original development files are retained locally; public builds use the legal fallback. Original CC0 art/audio and font notices retain their own licenses.
 
